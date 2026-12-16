@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7685883b5dab2a33d8204716577a118dfd319c8cdf4e11fa9f437a53f393c3d3 -->
+<!-- phil-dev source-sha256=c63e690e42abe586e40cb3ad30df316d5c3da3b7fcac9a8d673476528b142eb2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,25 @@ Tous les changements notables de `phil/commerce-wholesale-bundle` sont consigné
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.6-alpha - 2026-12-16
+
+### Modifié
+
+- Exige `phil/ddd-bundle` 0.4 et `phil/money` 0.2, les versions mineures publiées le 2026-12-15, et aucune plus
+  ancienne.
+- Les dépendances de développement prennent `phil/commerce-logistics-bundle` 0.5, la version mineure publiée le
+  2026-12-11, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `symfony/validator` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les
+  versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/validator` `CVE-2026-151738` (élevé).
+- Exige `phil/commerce-bundle` 0.5.8-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/ddd-bundle` 0.4.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+
+## 0.1.5-alpha - 2026-12-08
 
 ### Sécurité
 
