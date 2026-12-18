@@ -6,6 +6,17 @@ All notable changes to `phil/commerce-wholesale-bundle` will be documented in th
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+### Changed
+
+- Requires `phil/ddd` 0.1 and `phil/ddd-bundle` 0.5: the domain errors, identifiers and events of the bundle come
+  from `Phil\Ddd\…` (`DomainError`, `InvalidValue`…) instead of `Phil\DddBundle\Domain\…`, with no alias. An
+  application that catches them by their former names changes its `use`.
+- Requires `phil/commerce-bundle` 0.6, the minor version released with it, and no earlier one.
+- The development requirements take `phil/commerce-logistics-bundle` 0.6, the minor version released with it, and no
+  earlier one.
+
 ## 0.1.6-alpha - 2026-12-16
 
 ### Changed
