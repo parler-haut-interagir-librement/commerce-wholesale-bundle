@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2eaa24213e3f1c3bb5f55c3228b11f40171650a868f39d0bb8056198e8ddd413 -->
+<!-- phil-dev source-sha256=223c1f2ea9657ffcb1df48445b2c21804498894d1ce931ce67f76abd8683da91 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/commerce-wholesale-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/commerce-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.6.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
 
 ## 0.2.0-alpha - 2026-12-18
 
