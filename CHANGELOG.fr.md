@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4e34cc9e18d69ef716603a058c1a3384374d898162251b1d14c662613af77559 -->
+<!-- phil-dev source-sha256=8c731ae40c890acaf8760b50f74d9a0e67dd03dda3f9a09188cdb5d573530c54 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `phil/commerce-wholesale-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2027-01-01
+
+### Modifié
+
+- Exige `phil/commerce-bundle` 0.9, dont il implémente les ports `SmallestQuantity` et `AllowedQuantities` : une
+  commande rapide dit le minimum, le maximum et l'incrément d'une règle dans son aperçu.
+- `QuantityRefused` implémente `QuantityRefusal` du noyau, à quoi les autres modules la reconnaissent.
+- Accepte `phil/ddd-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.5 et 0.6.
+
+### Corrigé
+
+- La page d'un produit qui a une quantité minimale répondait par une erreur dans `phil/commerce-storefront-bundle`, qui
+  demandait le prix d'une seule unité : `SmallestAllowedQuantity` dit aux pages la plus petite quantité permise. Mettez
+  aussi la boutique à jour, en 0.4.1.
+- Une commande rapide de `phil/commerce-quick-order-bundle` s'arrêtait sur une quantité qu'une règle refuse : mettez-le
+  aussi à jour, en 0.3.0.
+- Le nom d'un groupe de clients de plus de 255 caractères est refusé : il atteignait la colonne, que la base refusait
+  par une erreur, ou que MySQL coupait sans rien dire hors de son mode strict.
+- Le nom d'un acheteur dans un groupe est compté en caractères, comme la colonne le compte : 200 lettres accentuées
+  étaient refusées.
 
 ## 0.3.0-alpha - 2026-12-29
 

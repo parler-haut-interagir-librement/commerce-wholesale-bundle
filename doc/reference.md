@@ -12,7 +12,7 @@ Every public type of the module.
 | `Domain\Model\CreditAccount` | `final class`, Doctrine entity | A buyer's credit: limit, terms, what is owed |
 | `Domain\Model\Receivable` | `final class`, Doctrine entity | A purchase on account: due date, paid, credited, outstanding, refund owed back |
 | `Domain\Exception\WholesaleRefused` | `final class`, `DomainError` | An unknown group, account or receivable; a purchase beyond the limit |
-| `Domain\Exception\QuantityRefused` | `final class`, `DomainError` | A quantity of a SKU its rule refuses in the cart, with the validator's messages |
+| `Domain\Exception\QuantityRefused` | `final class`, the core's `QuantityRefusal` | A quantity of a SKU its rule refuses in the cart, with the validator's messages |
 | `Domain\Repository\CustomerGroupRepository` | interface | Groups and memberships |
 | `Domain\Repository\CreditRepository` | interface | Accounts and receivables |
 | `Domain\Repository\QuantityRuleRepository` | interface | Quantity rules |
@@ -21,6 +21,8 @@ Every public type of the module.
 | `Application\AccountGateway` | `final readonly class`, the core's `PaymentGateway` | The method `on_account`; refunds credit the receivable |
 | `Application\CustomerGroups` | `final readonly class` | Joining, leaving, a buyer's group, an order's shortfall |
 | `Application\GroupPrices` | `final readonly class`, the core's `UnitPriceResolver` | The group's price, asked after the catalogue's price books |
+| `Application\SmallestAllowedQuantity` | `final readonly class`, the core's `SmallestQuantity` | The minimum of the rule a product follows, for the pages that show a price |
+| `Application\RuleQuantities` | `final readonly class`, the core's `AllowedQuantities` | The rule a product follows, for the pages that check quantities before the cart does |
 | `Application\QuantityRules` | `final readonly class` | Setting and removing rules; the rule a line of a SKU follows for a group |
 | `Infrastructure\Doctrine\BinaryKeysListener` | `final readonly class` | The buyers and the order numbers in `utf8mb4_bin` on MySQL and MariaDB, at the ORM's `loadClassMetadata` |
 | `Infrastructure\Doctrine\DoctrineWholesaleRepository` | `final readonly class` | The three repositories on the entity manager |

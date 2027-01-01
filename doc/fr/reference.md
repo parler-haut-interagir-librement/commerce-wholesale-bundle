@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8d03059068eb002154e6f0dc18ef7de6c7f5cc0e93c732ee59e80b280ddb1810 -->
+<!-- phil-dev source-sha256=da576f9fdf1fcb11b4147adf593e39b9df07676cad20acaaadbae2499b72ec13 -->
 # Référence
 
 Chaque type public du module.
@@ -13,7 +13,7 @@ Chaque type public du module.
 | `Domain\Model\CreditAccount` | `final class`, entité Doctrine | Le crédit d'un acheteur : limite, modalités, montant dû |
 | `Domain\Model\Receivable` | `final class`, entité Doctrine | Un achat à crédit : échéance, payé, crédité, solde, remboursement dû en retour |
 | `Domain\Exception\WholesaleRefused` | `final class`, `DomainError` | Un groupe, un compte ou une créance inconnus ; un achat au-delà de la limite |
-| `Domain\Exception\QuantityRefused` | `final class`, `DomainError` | Une quantité d'un *SKU* que sa règle refuse dans le panier, avec les messages du validateur |
+| `Domain\Exception\QuantityRefused` | `final class`, `QuantityRefusal` du noyau | Une quantité d'un *SKU* que sa règle refuse dans le panier, avec les messages du validateur |
 | `Domain\Repository\CustomerGroupRepository` | interface | Les groupes et les appartenances |
 | `Domain\Repository\CreditRepository` | interface | Les comptes et les créances |
 | `Domain\Repository\QuantityRuleRepository` | interface | Les règles de quantité |
@@ -22,6 +22,8 @@ Chaque type public du module.
 | `Application\AccountGateway` | `final readonly class`, `PaymentGateway` du noyau | La méthode `on_account` ; les remboursements créditent la créance |
 | `Application\CustomerGroups` | `final readonly class` | Adhérer, quitter, le groupe d'un acheteur, le manque d'une commande |
 | `Application\GroupPrices` | `final readonly class`, `UnitPriceResolver` du noyau | Le prix du groupe, interrogé après les carnets de prix du catalogue |
+| `Application\SmallestAllowedQuantity` | `final readonly class`, `SmallestQuantity` du noyau | Le minimum de la règle que suit un produit, pour les pages qui montrent un prix |
+| `Application\RuleQuantities` | `final readonly class`, `AllowedQuantities` du noyau | La règle que suit un produit, pour les pages qui vérifient des quantités avant le panier |
 | `Application\QuantityRules` | `final readonly class` | Fixer et retirer les règles ; la règle que suit une ligne d'un *SKU* pour un groupe |
 | `Infrastructure\Doctrine\BinaryKeysListener` | `final readonly class` | Les acheteurs et les numéros de commande en `utf8mb4_bin` sur MySQL et MariaDB, au `loadClassMetadata` de l'ORM |
 | `Infrastructure\Doctrine\DoctrineWholesaleRepository` | `final readonly class` | Les trois dépôts sur le gestionnaire d'entités |
